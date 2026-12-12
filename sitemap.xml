@@ -30,6 +30,13 @@
   </url>
 
   <url>
+    <loc>https://wavecorp1.com/booking/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://wavecorp1.com/invoice/</loc>
     <lastmod>2026-10-24</lastmod>
     <changefreq>monthly</changefreq>
