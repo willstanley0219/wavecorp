@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!--
   崴富國際有限公司 版權所有
-  最後修改：2026-11-26
-  修改內容：首屏說明新增購物車系統一句，移除數字列；左上角換新 logo；刪除旗下品牌區塊
+  最後修改：2026-12-22
+  修改內容：首頁改成淡色金色框框版；重複的產品介紹合併；部落格卡片換新樣式；拿掉箭頭
 -->
 <html lang="zh-TW">
 <head>
@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://wavecorp1.com/logo.png">
 <link rel="icon" href="https://wavecorp1.com/favicon.png" sizes="96x96" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Playfair+Display:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --ink: #0d0d0d;
@@ -47,875 +47,142 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Noto Sans TC', sans-serif;
-  background: #1a1a1a;
+  background: #fefdfb;
   color: var(--ink);
   overflow-x: hidden;
 }
 
-/* ─── NOISE TEXTURE ─── */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.4;
+/* ─── 前台版面（只作用在 .wv 內，不影響後台） ─── */
+.wv {--bg:#fefdfb;--tint:#f8f3e8;--line:#e9dfc9;--gold:#c9a45c;--btn:#dabb7c;--btnh:#cfab63;--deep:#80601f;--ink:#2c2720;--sub:#635a4c}
+html {scroll-behavior:smooth;scroll-padding-top:88px}
+.wv {font-family:Figtree,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.wv ::selection {background:#ecd9ae}
+.wv a {color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+.wv :focus-visible {outline:2px solid var(--deep);outline-offset:4px;border-radius:4px}
+.wv .w {max-width:1200px;margin:0 auto;padding:0 40px}
+.wv h1, .wv h2, .wv h3 {font-weight:500;text-wrap:balance;line-height:1.3}
+.wv h2 {font-size:clamp(28px,3.2vw,40px);letter-spacing:.01em}
+.wv nav {position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.wv nav .w {display:flex;align-items:center;height:76px;gap:36px}
+.wv .brand {display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;line-height:1.3;white-space:nowrap}
+.wv .brand img {border-radius:10px;display:block}
+.wv .brand b {font-size:19px;font-weight:600;display:block}
+.wv .brand span span {font-size:13px;color:var(--sub)}
+.wv nav .l {text-decoration:none;font-size:16px;white-space:nowrap}
+.wv nav .l:hover {color:var(--deep)}
+.wv .btn {display:inline-block;background:var(--btn);color:var(--ink);text-decoration:none;font-weight:500;padding:13px 28px;border-radius:8px;transition:background .2s;white-space:nowrap}
+.wv .btn:hover {background:var(--btnh)}
+.wv nav .btn {padding:8px 20px;font-size:16px}
+.wv .txt {color:var(--deep);font-weight:500}
+.wv .hero {position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg),var(--tint))}
+.wv .hero .w {display:grid;grid-template-columns:1fr 1.06fr;gap:64px;align-items:center;padding-top:88px;padding-bottom:104px;position:relative}
+.wv .hero h1 {font-size:clamp(38px,4.7vw,62px);line-height:1.22}
+.wv .hero p {margin:26px 0 36px;font-size:18px;color:var(--sub);max-width:27em}
+.wv .act {display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.wv section {padding:112px 0}
+.wv .sys {padding-bottom:88px}
+.wv .lead {color:var(--sub);margin-top:14px;max-width:38em}
+.wv .fine {font-size:14px;color:var(--sub);margin-top:14px;line-height:1.75}
+.wv .ct {background:var(--tint);position:relative;overflow:hidden}
+.wv .ct .w {display:grid;grid-template-columns:1fr 1.15fr;gap:80px;position:relative}
+.wv .ct p {color:var(--sub);margin:14px 0 30px}
+.wv .ct dl>div {display:grid;grid-template-columns:110px 1fr;padding:18px 0;border-top:1px solid #e0d0aa}
+.wv .ct dl>div:last-child {border-bottom:1px solid #e0d0aa}
+.wv .ct dt {color:var(--sub)}
+.wv .ct dd a {text-decoration:none}
+.wv footer {padding:36px 0;font-size:15px;color:var(--sub)}
+.wv footer .w {display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.wv .orb {width:100%;max-width:600px;justify-self:end;overflow:visible}
+.wv .orb text {fill:var(--ink);font-weight:500}
+.wv .orb .s {font-size:17px;fill:var(--sub);font-weight:400}
+.wv .orb a:hover text {fill:var(--deep)}
+.wv .fine a {white-space:nowrap}
+.wv .dev {grid-column:2/4}
+.wv .dev>div {display:grid;grid-template-columns:120px 1fr;margin-bottom:10px}
+.wv .dev dt {font-weight:500}
+.wv .dev dd {color:var(--sub)}
+@media(prefers-reduced-motion:no-preference){
+  .wv .orb circle {stroke-dasharray:1;animation:wvDraw 1.8s cubic-bezier(.16,1,.3,1) backwards}
+  .wv .orb circle:nth-child(2) {animation-delay:.12s}
+  .wv .orb circle:nth-child(3) {animation-delay:.24s}
+  .wv .orb circle:nth-child(4) {animation-delay:.36s}
+  @keyframes wvDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 }
+@media(max-width:900px){
+  .wv .w {padding:0 22px}
+  .wv nav .w {height:auto;flex-wrap:wrap;gap:0 16px;padding-top:10px;justify-content:space-between}
+  .wv nav .btn {order:1}
+  .wv nav .l {order:2;font-size:15px;padding:9px 0}
+  .wv nav .brand {width:calc(100% - 130px);margin:0}
+  html {scroll-padding-top:120px}
+  .wv .hero .w {grid-template-columns:1fr;gap:48px;padding-top:52px;padding-bottom:64px}
+  .wv .hero h1 {font-size:40px}
+  .wv .hero p {font-size:17px}
+  .wv section {padding:72px 0}
+  .wv .sys {padding-bottom:64px}
+  .wv .ct .w {grid-template-columns:1fr;gap:48px}
+  .wv .ct .w {gap:32px}
+  .wv .ct dl>div {grid-template-columns:76px 1fr}
+}
+@media(max-width:900px){
+  .wv .dev {grid-column:auto}
+  .wv .dev>div {grid-template-columns:92px 1fr}
+  .wv .orb .s {display:none}
+  .wv .orb text {font-size:34px}
+  .wv .hero .w {padding-bottom:56px}
+}
+.wv .grid {display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:48px}
+.wv .card, .wv .post {background:#fff;border:1px solid var(--line);border-radius:14px;transition:border-color .25s,box-shadow .25s}
+.wv .card {padding:34px 32px 28px;display:flex;flex-direction:column;position:relative;scroll-margin-top:96px}
+.wv .card:has(h3 a):hover, .wv .post:hover {border-color:var(--gold);box-shadow:0 20px 40px -22px rgba(128,96,31,.35)}
+.wv .card h3 {font-size:22px;margin:20px 0 10px}
+.wv .card h3 a {text-decoration:none}
+.wv .card h3 a::after {content:"";position:absolute;inset:0;border-radius:14px}
+.wv .card p {color:var(--sub);font-size:16px}
+.wv .card ul {list-style:none;margin:20px 0 24px;font-size:16px;line-height:1.7}
+.wv .card li {padding-left:27px;position:relative;margin-bottom:7px}
+.wv .card li svg {position:absolute;left:0;top:6px}
+.wv .card .fine {margin:-10px 0 20px;font-size:14px}
+.wv .card .fine a {position:relative;z-index:1;margin-right:16px}
+.wv .ft {margin-top:auto;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wv .ft strong {font-size:24px;font-weight:500}
+.wv .ft i {font-style:normal;font-size:14px;color:var(--sub);margin-left:3px}
+.wv .ft .txt {font-size:16px}
+.wv .soonc {grid-column:span 2;background:var(--tint);justify-content:center}
+.wv .soonc h3 {margin-top:0}
+.wv .soonc .dev {margin-top:22px}
+.wv .soonc .dev>div {border-top:1px solid #e3d5b3;padding:13px 0;margin:0}
+.wv .blog {background:var(--tint)}
+.wv .post {overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.wv .post>svg {width:100%;height:150px;background:#fbf6ea;border-bottom:1px solid var(--line);display:block;flex:none}
+.wv .post>div {padding:24px 28px 26px;display:flex;flex-direction:column;flex:1}
+.wv .post small {font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.wv .post small span {margin-left:12px;padding:3px 10px;border-radius:5px;background:var(--tint);color:var(--deep)}
+.wv .post h3 {font-size:19px;line-height:1.5;margin:14px 0 10px;text-wrap:wrap}
+.wv .post p {font-size:15.5px;color:var(--sub);margin-bottom:18px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wv .post .txt {margin-top:auto;font-size:16px}
+.wv .post.big {grid-column:span 2}
+.wv .post.big h3 {font-size:25px}
+.wv .ct {background:var(--bg)}
+.wv footer {border-top:1px solid var(--line)}
+@media(max-width:1080px){
+  .wv .grid {grid-template-columns:1fr 1fr}
+  .wv .card#shop {grid-column:span 2}
+}
+@media(max-width:700px){
+  .wv .grid {grid-template-columns:1fr;gap:18px;margin-top:34px}
+  .wv .card#shop, .wv .soonc, .wv .post.big {grid-column:auto}
+  .wv .card {padding:28px 24px 24px}
+  .wv .post>div {padding:22px 22px 24px}
+  .wv .post.big h3 {font-size:21px}
+  .wv .post>svg {height:120px}
+}
+.wv .empty { grid-column:1/-1; color:var(--sub); }
+.wv .more { margin-top:40px; text-align:center; }
 
-/* ─── NAV ─── */
-nav {
-  position: fixed;
-  top: 0;
-  z-index: 1000;
-  padding: 0 40px;
-  height: 68px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(247, 245, 240, 0.92);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(201,169,110,0.2);
-  transition: background 0.3s, box-shadow 0.3s;
-}
-.nav-logo {
-  display: flex;
-  align-items: center;
-}
-/* 2026/11/26 10:14 頁首品牌鎖定：原圖徽章＋文字 */
-.brand-lockup {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  text-decoration: none;
-}
-.brand-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  overflow: hidden;
-  flex: none;
-  background: var(--navy);
-  box-shadow: 0 2px 8px rgba(26,26,46,.18);
-}
-.brand-badge img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.18;
-}
-.brand-name {
-  font-family: 'Playfair Display', serif;
-  font-weight: 900;
-  font-size: 19px;
-  color: var(--navy);
-  letter-spacing: .5px;
-}
-.brand-sub {
-  font-size: 10px;
-  color: var(--steel);
-  letter-spacing: 2.5px;
-  margin-top: 2px;
-}
-.nav-links {
-  display: flex;
-  gap: 32px;
-  list-style: none;
-}
-.nav-links a {
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--steel);
-  letter-spacing: 0.5px;
-  transition: color 0.2s;
-  position: relative;
-}
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: -2px; left: 0; right: 0;
-  height: 1px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transition: transform 0.3s;
-}
-.nav-links a:hover { color: var(--navy); }
-.nav-links a:hover::after { transform: scaleX(1); }
-.nav-cta {
-  background: var(--navy);
-  color: var(--gold) !important;
-  padding: 8px 20px;
-  border-radius: 4px;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: background 0.2s, transform 0.2s !important;
-}
-.nav-cta:hover { background: var(--gold) !important; color: var(--navy) !important; transform: translateY(-1px); }
-.nav-cta::after { display: none !important; }
-
-/* ─── HERO ─── */
-.hero {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  position: relative;
-  overflow: hidden;
-}
-.hero-left {
-  background: var(--navy);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 120px 60px 80px 80px;
-  position: relative;
-  overflow: hidden;
-}
-.hero-left::before {
-  content: '';
-  position: absolute;
-  bottom: -120px; left: -120px;
-  width: 400px; height: 400px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%);
-}
-.hero-eyebrow {
-  font-size: 14px;
-  letter-spacing: 0.08em;
-  color: var(--gold);
-  margin-bottom: 20px;
-  opacity: 0;
-  animation: fadeUp 0.8s 0.2s forwards;
-}
-.hero-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 30px;
-  font-weight: 900;
-  color: var(--white);
-  line-height: 1.05;
-  margin-bottom: 24px;
-  opacity: 0;
-  animation: fadeUp 0.8s 0.4s forwards;
-}
-.hero-title em {
-  font-style: normal;
-  color: var(--gold);
-  display: block;
-}
-.hero-desc {
-  font-size: 15px;
-  line-height: 1.9;
-  color: rgba(255,255,255,0.6);
-  max-width: 380px;
-  margin-bottom: 40px;
-  opacity: 0;
-  animation: fadeUp 0.8s 0.6s forwards;
-}
-.hero-actions {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  opacity: 0;
-  animation: fadeUp 0.8s 0.8s forwards;
-}
-.btn-primary {
-  background: var(--gold);
-  color: var(--navy);
-  padding: 14px 32px;
-  border: none;
-  border-radius: 4px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.2s;
-  display: inline-block;
-  text-transform: uppercase;
-}
-.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,169,110,0.3); }
-.btn-ghost {
-  color: rgba(255,255,255,0.6);
-  font-size: 13px;
-  letter-spacing: 0.5px;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: color 0.2s;
-}
-.btn-ghost:hover { color: var(--white); }
-.hero-right {
-  background: var(--paper);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 120px 60px 80px 40px;
-  position: relative;
-}
-.hero-right::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
-}
-.systems-preview {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  width: 100%;
-  max-width: 440px;
-}
-.sys-card {
-  background: var(--white);
-  border-radius: 12px;
-  padding: 24px 20px;
-  border: 1px solid var(--mist);
-  cursor: pointer;
-  transition: all 0.3s;
-  position: relative;
-  overflow: hidden;
-  opacity: 0;
-  animation: fadeUp 0.6s forwards;
-  text-decoration: none;
-}
-.sys-card::before {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transition: transform 0.3s;
-}
-.sys-card:hover {
-  border-color: var(--gold-light);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.08);
-}
-.sys-card:hover::before { transform: scaleX(1); }
-.sys-card:nth-child(1) { animation-delay: 0.5s; }
-.sys-card:nth-child(2) { animation-delay: 0.65s; }
-.sys-card:nth-child(3) { animation-delay: 0.8s; }
-.sys-card:nth-child(4) { animation-delay: 0.95s; }
-.sys-card:nth-child(5) { animation-delay: 1.1s; }
-.sys-card:nth-child(6) { animation-delay: 1.25s; }
-
-.sys-card.featured {
-  background: var(--navy);
-  border-color: var(--navy);
-  grid-column: span 2;
-}
-.sys-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  margin-bottom: 14px;
-  background: var(--paper);
-}
-.sys-card.featured .sys-icon {
-  background: rgba(201,169,110,0.15);
-}
-.sys-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--navy);
-  margin-bottom: 4px;
-  letter-spacing: 0.3px;
-}
-.sys-card.featured .sys-name { color: var(--gold); font-size: 15px; }
-.sys-brief {
-  font-size: 11px;
-  color: var(--steel);
-  line-height: 1.6;
-}
-.sys-card.featured .sys-brief { color: rgba(255,255,255,0.55); }
-.sys-badge {
-  position: absolute;
-  top: 14px; right: 14px;
-  font-size: 9px;
-  padding: 2px 8px;
-  border-radius: 20px;
-  letter-spacing: 1px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.badge-live { background: #d4edda; color: #155724; }
-.badge-soon { background: rgba(201,169,110,0.15); color: var(--gold); border: 1px solid rgba(201,169,110,0.3); }
-
-/* ─── ABOUT ─── */
-.section-about-wrap {
-  background: #f6f4ef;
-}
-.section-about {
-  padding: 120px 80px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-  max-width: 1360px;
-  margin: 0 auto;
-}
-.about-label {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-.about-heading {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 4vw, 52px);
-  font-weight: 700;
-  line-height: 1.15;
-  color: var(--navy);
-  margin-bottom: 24px;
-}
-.about-heading span { color: var(--gold); }
-.about-body {
-  font-size: 15px;
-  line-height: 1.9;
-  color: var(--steel);
-  margin-bottom: 32px;
-}
-.about-info {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.info-row {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  font-size: 13px;
-  color: var(--steel);
-}
-.info-row strong {
-  min-width: 80px;
-  color: var(--navy);
-  font-weight: 600;
-}
-.about-visual {
-  position: relative;
-}
-.about-card-main {
-  background: var(--navy);
-  border-radius: 20px;
-  padding: 40px;
-  color: var(--white);
-  position: relative;
-  overflow: hidden;
-}
-.about-card-main::before {
-  content: '';
-  position: absolute;
-  top: -60px; right: -60px;
-  width: 220px; height: 220px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(201,169,110,0.2) 0%, transparent 70%);
-}
-.about-card-stat {
-  font-family: 'Playfair Display', serif;
-  font-size: 64px;
-  font-weight: 900;
-  color: var(--gold);
-  line-height: 1;
-}
-.about-card-label { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 8px; }
-.about-card-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 28px 0; }
-.about-products {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.product-tag {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(201,169,110,0.12);
-  border: 1px solid rgba(201,169,110,0.25);
-  border-radius: 6px;
-  padding: 6px 12px;
-  font-size: 12px;
-  color: rgba(255,255,255,0.8);
-}
-.product-tag span { font-size: 14px; }
-
-/* ─── SYSTEMS SECTION ─── */
-.section-systems {
-  padding: 120px 80px;
-  background: var(--navy);
-  position: relative;
-  overflow: hidden;
-}
-.section-systems::before {
-  content: '';
-  position: absolute;
-  top: -200px; right: -200px;
-  width: 600px; height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(201,169,110,0.06) 0%, transparent 70%);
-}
-.sys-header {
-  text-align: center;
-  margin-bottom: 70px;
-}
-.sys-header .about-label { text-align: center; }
-.sys-header h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(36px, 5vw, 60px);
-  font-weight: 900;
-  color: var(--white);
-  line-height: 1.1;
-}
-.sys-header h2 em { font-style: normal; color: var(--gold); }
-.sys-header p {
-  margin-top: 16px;
-  font-size: 15px;
-  color: rgba(255,255,255,0.45);
-  max-width: 500px;
-  margin-left: auto; margin-right: auto;
-}
-.systems-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-.system-card {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 16px;
-  padding: 36px 30px;
-  transition: all 0.3s;
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-}
-.system-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  border: 1px solid var(--gold);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.system-card:hover {
-  background: rgba(255,255,255,0.07);
-  transform: translateY(-6px);
-}
-.system-card:hover::after { opacity: 0.5; }
-.sys-num {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  color: rgba(201,169,110,0.5);
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-}
-.sys-big-icon {
-  font-size: 36px;
-  margin-bottom: 18px;
-  display: block;
-}
-.sys-card-name {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--white);
-  margin-top: 0;
-  margin-bottom: 10px;
-}
-.sys-card-desc {
-  font-size: 13px;
-  color: rgba(255,255,255,0.45);
-  line-height: 1.8;
-  margin-bottom: 24px;
-}
-.sys-features {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-.sys-feat {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: rgba(255,255,255,0.55);
-}
-.sys-feat::before {
-  content: '›';
-  color: var(--gold);
-  font-size: 14px;
-  line-height: 1;
-}
-.system-card-link {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-.sys-policy-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 18px;
-  font-size: 12px;
-}
-.sys-policy-links a {
-  color: var(--gold-light);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  position: relative;
-  z-index: 2;
-}
-.sys-policy-links a:hover { color: var(--gold); }
-.sys-status {
-  position: absolute;
-  top: 20px; right: 20px;
-  font-size: 9px;
-  padding: 3px 10px;
-  border-radius: 20px;
-  letter-spacing: 1px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.status-live { background: rgba(39,174,96,0.15); color: #27ae60; border: 1px solid rgba(39,174,96,0.3); }
-.status-soon { background: rgba(201,169,110,0.1); color: var(--gold); border: 1px solid rgba(201,169,110,0.3); }
-
-/* ─── CONTACT ─── */
-.section-contact {
-  padding: 120px 80px;
-  background: linear-gradient(135deg, var(--navy) 0%, #0a1628 100%);
-  position: relative;
-  overflow: hidden;
-}
-.section-contact::before {
-  content: '';
-  position: absolute;
-  bottom: -200px; left: -200px;
-  width: 600px; height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
-}
-.contact-inner {
-  max-width: 900px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-}
-.contact-left .about-label { margin-bottom: 16px; }
-.contact-left h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 42px;
-  font-weight: 700;
-  color: var(--white);
-  line-height: 1.2;
-  margin-bottom: 24px;
-}
-.contact-left h2 em { font-style: normal; color: var(--gold); }
-.contact-left p {
-  font-size: 14px;
-  color: rgba(255,255,255,0.45);
-  line-height: 1.9;
-}
-.contact-methods {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.contact-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 20px;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.06);
-  transition: all 0.2s;
-  text-decoration: none;
-}
-.contact-item:hover { border-color: rgba(201,169,110,0.3); background: rgba(255,255,255,0.07); }
-.contact-icon {
-  width: 44px; height: 44px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  flex-shrink: 0;
-}
-.contact-icon.line { background: rgba(0,185,0,0.15); }
-.contact-icon.tel { background: rgba(201,169,110,0.15); }
-.contact-icon.addr { background: rgba(30,80,255,0.1); }
-.contact-text strong {
-  display: block;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--white);
-  margin-bottom: 3px;
-}
-.contact-text span {
-  font-size: 12px;
-  color: rgba(255,255,255,0.45);
-  line-height: 1.6;
-}
-
-/* ─── FOOTER ─── */
-footer {
-  background: var(--ink);
-  padding: 40px 80px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.footer-logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  font-weight: 900;
-  color: var(--white);
-}
-.footer-logo span { color: var(--gold); }
-.footer-corp {
-  font-size: 11px;
-  color: rgba(255,255,255,0.3);
-  margin-top: 4px;
-  letter-spacing: 0.5px;
-}
-.footer-copy {
-  font-size: 11px;
-  color: rgba(255,255,255,0.25);
-  letter-spacing: 0.5px;
-  text-align: right;
-}
-.back-to-top {
-  position: fixed;
-  bottom: 32px;
-  right: 32px;
-  width: 44px;
-  height: 44px;
-  background: var(--navy);
-  color: var(--gold);
-  border: none;
-  border-radius: 50%;
-  font-size: 22px;
-  cursor: pointer;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-  transition: all 0.2s;
-  z-index: 998;
-}
-.back-to-top:hover { background: var(--gold); color: var(--navy); transform: translateY(-2px); }
-@media(max-width:768px) { .back-to-top { bottom: 20px; right: 20px; } }
-
-/* ─── DIVIDER ─── */
-.gold-divider {
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--gold), transparent);
-  max-width: 200px;
-  margin: 20px auto 0;
-  opacity: 0.4;
-}
-
-/* claude寶貝 B2B CTA卡片樣式 2026-07-08 */
-.hero-b2b-card {
-  margin-top: 40px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(201,169,110,0.25);
-  border-radius: 14px;
-  padding: 20px 22px;
-  opacity: 0;
-  animation: fadeUp 0.8s 1.1s forwards;
-}
-.b2b-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: rgba(201,169,110,0.12);
-  border: 1px solid rgba(201,169,110,0.3);
-  border-radius: 20px;
-  padding: 4px 12px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--gold);
-  letter-spacing: 0.8px;
-  margin-bottom: 12px;
-}
-.b2b-heading {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--white);
-  line-height: 1.4;
-  margin-bottom: 8px;
-}
-.b2b-desc {
-  font-size: 13px;
-  color: rgba(255,255,255,0.5);
-  line-height: 1.7;
-  margin-bottom: 16px;
-}
-.b2b-btn {
-  display: inline-block;
-  background: var(--gold);
-  color: var(--navy);
-  padding: 10px 22px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  letter-spacing: 0.3px;
-  transition: background 0.2s, transform 0.2s;
-}
-.b2b-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
-
-/* ─── ANIMATIONS ─── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ─── SCROLLED NAV ─── */
-nav.scrolled {
-  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
-}
-
-/* ─── BLOG SECTION ─── */
-.section-blog {
-  padding: 100px 80px;
-  background: var(--paper);
-}
-.blog-header {
-  text-align: center;
-  margin-bottom: 60px;
-}
-.blog-header .about-label { text-align: center; }
-.blog-header h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 42px;
-  font-weight: 700;
-  color: var(--navy);
-}
-.blog-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 28px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-.blog-card {
-  background: var(--white);
-  border-radius: 16px;
-  border: 1px solid var(--mist);
-  overflow: hidden;
-  transition: all 0.3s;
-  cursor: pointer;
-  text-decoration: none;
-  display: block;
-}
-.blog-card:hover {
-  border-color: var(--gold-light);
-  transform: translateY(-4px);
-  box-shadow: 0 16px 40px rgba(0,0,0,0.07);
-}
-.blog-card-img {
-  width: 100%; height: 180px;
-  object-fit: cover;
-  display: block;
-  background: var(--mist);
-}
-.blog-card-img-placeholder {
-  width: 100%; height: 180px;
-  background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 48px;
-}
-.blog-card-body { padding: 20px 22px 22px; }
-.blog-card-meta {
-  font-size: 11px;
-  color: var(--gold);
-  font-family: 'Space Mono', monospace;
-  letter-spacing: 1px;
-  margin-bottom: 8px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-.blog-card-cat {
-  background: rgba(201,169,110,0.12);
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 10px;
-  color: var(--gold);
-  border: 1px solid rgba(201,169,110,0.25);
-}
-.blog-card-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.4;
-  margin-bottom: 10px;
-}
-.blog-card-excerpt {
-  font-size: 13px;
-  color: var(--steel);
-  line-height: 1.7;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.blog-card-readmore {
-  display: inline-block;
-  margin-top: 14px;
-  font-size: 12px;
-  color: var(--gold);
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-.blog-more-btn {
-  display: inline-block;
-  padding: 14px 40px;
-  background: var(--navy);
-  color: var(--gold);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  border-radius: 6px;
-  text-decoration: none;
-  transition: background 0.2s, transform 0.2s;
-}
-.blog-more-btn:hover { background: var(--gold); color: var(--navy); transform: translateY(-2px); }
-.blog-empty {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 60px;
-  color: var(--steel);
-  font-size: 14px;
-}
-.blog-empty-icon { font-size: 48px; display: block; margin-bottom: 16px; }
+/* ─── 回到頂端 ─── */
+.back-to-top { position:fixed; bottom:28px; right:28px; padding:9px 18px; background:#fff; color:#80601f; border:1px solid #c9a45c; border-radius:8px; font-family:inherit; font-size:15px; cursor:pointer; display:none; z-index:998; }
+.back-to-top:hover { background:#f8f3e8; }
 
 /* ─── SINGLE POST PAGE ─── */
 #post-page {
@@ -1456,62 +723,11 @@ nav.scrolled {
 #admin-toast.show { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 900px) {
-  .section-blog { padding: 60px 24px; }
   .admin-preview-pane { display: none; }
   .admin-sidebar { width: 200px; }
   .post-page-inner { padding: 60px 20px 80px; }
 }
 
-/* ─── PAGE WRAPPER（限制最大寬度 1360px 置中）─── */
-#page-wrapper {
-  max-width: 1360px;
-  margin: 0 auto;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 0 60px rgba(0,0,0,0.08);
-}
-
-/* 2026-09-04 Superdesign 選定版：以更清楚的首屏與產品階層呈現已上線工具。 */
-.hero-title { font-size: clamp(42px, 4.4vw, 62px); line-height: 1.08; max-width: 580px; }
-.hero-desc { max-width: 510px; font-size: 16px; }
-.hero-right { padding-left: 56px; }
-.systems-preview { max-width: 500px; gap: 16px; }
-.systems-preview .sys-card:nth-child(n+6) { display: none; }
-.systems-preview .sys-card.featured { box-shadow: 0 18px 44px rgba(26,26,46,0.16); }
-.system-card.cpbooking-featured { grid-column: span 2; background: rgba(201,169,110,0.10); border-color: rgba(201,169,110,0.52); }
-
-/* Nav 固定在 wrapper 內，不超出 1360px */
-nav {
-  max-width: 1360px;
-  left: 50%;
-  transform: translateX(-50%);
-  right: auto;
-  width: 100%;
-}
-
-/* ─── MOBILE ─── */
-@media (max-width: 900px) {
-  nav { padding: 0 20px; max-width: 100%; left: 0; transform: none; }
-  .nav-links { display: none; }
-  /* 2026/11/26 10:14 手機版品牌鎖定：縮徽章、藏中文小字 */
-  .brand-badge { width: 38px; height: 38px; }
-  .brand-name { font-size: 17px; }
-  .brand-sub { display: none; }
-  .hero { grid-template-columns: 1fr; }
-  .hero-left { padding: 100px 24px 60px; }
-  .hero-right { padding: 40px 24px 60px; display: none; }
-  .section-about { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
-  .section-systems { padding: 80px 24px; }
-  .systems-grid { grid-template-columns: 1fr; }
-  .system-card.cpbooking-featured { grid-column: auto; }
-  /* claude寶貝 手機隱藏about右側圖卡（圖1區）2026-07-08 */
-  .about-visual { display: none; }
-  .section-about { grid-template-columns: 1fr; }
-  .section-contact { padding: 80px 24px; }
-  .contact-inner { grid-template-columns: 1fr; gap: 40px; }
-  footer { flex-direction: column; gap: 16px; text-align: center; padding: 30px 24px; }
-  .footer-copy { text-align: center; }
-}
 </style>
 <!-- claude寶貝 Schema JSON-LD: 店面預約系統加入 url + offers（NT$200/NT$400月繳）2026-06-19 -->
 <script type="application/ld+json">
@@ -1696,266 +912,37 @@ nav {
 <body>
 <div id="page-wrapper">
 
-<!-- NAV -->
-<nav id="mainNav">
-  <!-- 2026/11/26 10:14 頁首 logo 改藏青徽章＋文字鎖定（原圖 wavecorp） -->
-  <div class="nav-logo">
-    <a class="brand-lockup" href="/" aria-label="Wave 崴富國際 首頁">
-      <span class="brand-badge"><img src="/logo-badge.webp" alt="Wave 崴富國際標誌" width="44" height="44"></span>
-      <span class="brand-text">
-        <span class="brand-name">Wave</span>
-        <span class="brand-sub">崴富國際有限公司</span>
-      </span>
-    </a>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#systems">系統服務</a></li>
-    <li><a href="#about">關於我們</a></li>
-    <li><a href="#contact">聯絡我們</a></li>
+<!-- 2026/12/22 23:10 首頁改版：淡色金色框框版，前台內容都包在 .wv -->
+<div class="wv">
+<nav id="mainNav" aria-label="主選單"><div class="w"><a class="brand" href="/"><img src="/logo-badge.webp" width="46" height="46" alt="Wave 崴富國際標誌"><span><b>Wave</b><span>崴富國際有限公司</span></span></a>
+<a class="l" href="#systems">系統與價格</a><a class="l" href="#tools">免費工具</a><a class="l" href="#blog">最新消息</a><a class="l" href="https://www.cpshirt.net" rel="nofollow noopener">CPshirt 商店</a><a class="btn" href="#contact">聯絡我們</a></div></nav>
 
-    <li><a href="https://www.cpshirt.net" target="_blank" rel="noopener nofollow" class="nav-cta">CPshirt 商店</a></li>
-  </ul>
-</nav>
+<div class="hero"><div class="w"><div><h1>崴富國際<br>雲端管理系統</h1>
+<p>我們是系統開發商，替台灣中小企業開發雲端系統。<br>購物車、商品管理、線上預約，<br>店裡每天要用的，都能在這裡找到。</p>
+<div class="act"><a class="btn" href="#systems">看全部系統</a><a class="txt" href="https://line.me/ti/p/~@528ekfzj">用 LINE 問客服</a></div></div>
+<svg class="orb" viewBox="28 8 600 580" aria-label="崴富的四種服務" text-anchor="middle">
+<g fill="#ecd9ae" fill-opacity=".3" stroke="#c9a45c" stroke-width="1.8"><circle pathLength="1" cx="455" cy="180" r="165"/><circle pathLength="1" cx="225" cy="245" r="132"/><circle pathLength="1" cx="145" cy="438" r="110"/><circle pathLength="1" cx="342" cy="480" r="98"/></g>
+<a href="#cart"><text x="472" y="178" font-size="34">購物車系統</text><text class="s" x="472" y="212">零售和 B2B 批發</text></a>
+<a href="#booking"><text x="212" y="236" font-size="28">線上預約</text><text class="s" x="212" y="266">排班、客戶資料</text></a>
+<a href="#supply"><text x="136" y="446" font-size="28">商品管理</text><text class="s" x="136" y="476">成本和供應商</text></a>
+<a href="#tools"><text x="348" y="482" font-size="28">免費工具</text><text class="s" x="348" y="512">發票、毛利率</text></a></svg>
+</div></div>
+<section class="sys" id="systems"><div class="w"><h2>為中小企業開發的雲端系統</h2><p class="lead">從購物車、進貨到預約，需要哪一套就用哪一套。</p>
+<div class="grid"><article class="card" id="cart"><svg class="ic" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#a57f35" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8h5l4 20h20l4-14H12"/><circle cx="17" cy="35" r="2.6"/><circle cx="31" cy="35" r="2.6"/></svg><h3><a href="https://line.me/ti/p/~@528ekfzj">購物車系統</a></h3><p>給想要自己的購物網站，或要做 B2B 批發的店家。</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>每筆訂單不抽成</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>可以做 B2B 批發購物車</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>功能可以照需求客製</li></ul><div class="ft"><strong>專人報價</strong><span class="txt">用 LINE 詢價</span></div></article>
+<article class="card" id="supply"><svg class="ic" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#a57f35" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 5l15 8v18l-15 8-15-8V13z"/><path d="M7 13l15 8 15-8M22 21v18M14.500 9l15 8"/></svg><h3><a href="https://wavecorp1.com/ecsupply/">EC SUPPLY 商品管理工具</a></h3><p>給代購和電商賣家。商品、成本、供應商連結都放在同一頁。</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>商品和供應商分類</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>設好毛利率，自動算建議售價</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>也可以買斷，NT$3,000 起</li></ul><div class="ft"><strong>NT$130<i>／月起</i></strong><span class="txt">看 EC SUPPLY</span></div></article>
+<article class="card" id="booking"><svg class="ic" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#a57f35" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="14" r="6.500"/><path d="M5 37c0-8 4.500-12.500 11-12.500S27 29 27 37"/><circle cx="31" cy="17" r="4.500"/><path d="M31 26c5 0 8 3.500 8 9"/></svg><h3><a href="https://wavecorp1.com/cpbooking/">CP Booking 線上預約系統</a></h3><p>給按摩 SPA、美髮、美甲、美容和健身教練。適合有好幾位員工的店。</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>客人自己選服務、人員和時段</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>底薪和抽成自動加總</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>免費試用 30 天</li></ul><div class="ft"><strong>NT$250<i>／月起</i></strong><span class="txt">看 CP Booking</span></div></article>
+<!-- OAuth 品牌驗證：名稱、Calendar 授權用途與政策入口，不可刪。 -->
+<article class="card" id="ec"><svg class="ic" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#a57f35" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="9" width="32" height="29" rx="4"/><path d="M6 18h32M15 5v8M29 5v8M16 28l4.500 4.500 8-8.500"/></svg><h3><a href="https://wavecorp1.com/ecbooking/">EC Booking 店面預約系統</a></h3><p>給預約制的小店。客人自己選日期和時段，預約成立會寄 Email。</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>店家主動授權後，新預約同步到自己的 Google Calendar</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>免費試用 30 天</li></ul><p class="fine"><a href="https://wavecorp1.com/ecbooking/privacy.html">隱私權政策</a><a href="https://wavecorp1.com/ecbooking/terms.html">服務條款</a></p><div class="ft"><strong>NT$200<i>／月起</i></strong><span class="txt">看 EC Booking</span></div></article>
+<article class="card" id="tools"><svg class="ic" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#a57f35" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 5h24v34l-4-3-4 3-4-3-4 3-4-3-4 3z"/><path d="M16 14h12M16 21h12M16 28h7"/></svg><h3><a href="https://wavecorp1.com/invoice/">三聯式統一發票計算機</a></h3><p>填含稅或未稅金額，另一個自動算好。</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>含稅、未稅互相換算</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>自動帶出中文大寫金額</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>手機、平板都能用</li></ul><div class="ft"><strong>免費</strong><span class="txt">開啟計算機</span></div></article>
+<article class="card" id="gm"><svg class="ic" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#a57f35" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="22" cy="22" r="17"/><path d="M28.500 15.500l-13 13"/><circle cx="16.500" cy="17" r="2.500"/><circle cx="27.500" cy="27" r="2.500"/></svg><h3><a href="https://wavecorp1.com/grossmargin/">毛利率計算器</a></h3><p>填售價和成本，馬上看到賺幾成。</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>算毛利率和毛利金額</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>從目標毛利率反推售價</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>看得出毛利健不健康</li></ul><div class="ft"><strong>免費</strong><span class="txt">開啟計算器</span></div></article>
+<article class="card" id="shop"><svg class="ic" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#a57f35" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M15 6L5 12l4 9 4-2v20h18V19l4 2 4-9-10-6-7 7z"/><path d="M22 13v26"/></svg><h3><a rel="nofollow noopener" href="https://www.cpshirt.net/">CPshirt 職業服飾</a></h3><p>我們自己的服飾品牌，門市在桃園龜山。保全、房仲、餐飲制服都有。</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>白色禮服襯衫 35 到 43 號</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>西裝外套、西裝褲</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a57f35" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6L13.5 4.5"/></svg>10 件以上可以企業詢價</li></ul><div class="ft"><strong>實體門市</strong><span class="txt">逛 CPshirt</span></div></article>
+<article class="card soonc"><h3>開發中的系統</h3><p>還沒開放，做好會放上來。</p><dl class="dev"><div><dt>分店管理</dt><dd>各店的庫存和人員，總部一個畫面看完</dd></div><div><dt>租房管理</dt><dd>租約快到期會提醒，多間房子一起管</dd></div><div><dt>電子報</dt><dd>會員分組寄信，看得到開信率</dd></div></dl></article></div></div></section>
+<section class="blog" id="blog"><div class="w"><h2>品牌動態・產業觀點</h2><div class="grid" id="blogGrid"><p class="empty">文章載入中</p></div><p class="more" id="blogMoreWrap" style="display:none"><a class="txt" href="/news/">更多文章</a></p></div></section>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow">崴富國際有限公司</div>
-    <h1 class="hero-title">
-      崴富國際
-      <em>雲端管理系統</em>
-    </h1>
-<!--  OAuth 品牌驗證：在首頁前段清楚揭露 EC Booking 名稱與 Google Calendar 授權用途。 -->
-    <!-- 2026/11/26 09:03 首屏說明新增購物車系統一句，移除下方數字列 -->
-    <p class="hero-desc">
-      購物車系統(崴富智能化購物車系統,比各大品牌功能,強大很多,不抽成,<span style="white-space:nowrap">價格划算)</span><br>
-      店面線上預約、健身房預約系統,美業預約系統,商品管理系統，提供台灣店家雲端實用工具。
-    </p>
-    <div class="hero-actions">
-      <a href="#systems" class="btn-primary">查看系統方案</a>
-      <a href="#contact" class="btn-ghost">聯絡客服 →</a>
-    </div>
-<!-- claude寶貝 B2B客製化購物車CTA卡片 2026-07-08 -->
-    <div class="hero-b2b-card">
-      <div class="b2b-badge">B2B 採購</div>
-      <div class="b2b-heading">希望購買 B2B 客製化購物車？</div>
-      <div class="b2b-desc">有 B2B 批發、客製化購物車需求，請直接加 LINE 聯絡，由專人協助安排。</div>
-      <a href="https://line.me/ti/p/~@528ekfzj" target="_blank" rel="noopener" class="b2b-btn">LINE 詢問 B2B 採購</a>
-    </div>
-  </div>
-  <div class="hero-right">
-    <div class="systems-preview">
-      <!-- 2026-09-04 Superdesign 選定版：CP Booking 放在首頁最優先的 LIVE 工具位置。 -->
-      <a href="https://wavecorp1.com/cpbooking/" target="_blank" rel="noopener" class="sys-card featured" style="text-decoration:none;">
-        <span class="sys-badge badge-live">LIVE</span>
-        <div class="sys-icon">📆</div>
-        <div class="sys-name">CP Booking 線上預約系統</div>
-        <div class="sys-brief">按摩 SPA、美髮沙龍、美甲美睫、美容業與健身教練適用。30 天免費試用，月費 NT$250 起。</div>
-      </a>
-      <a href="https://wavecorp1.com/ecsupply/" target="_blank" class="sys-card" style="text-decoration:none;">
-        <span class="sys-badge badge-live">LIVE</span>
-        <div class="sys-icon">📦</div>
-        <div class="sys-name">EC SUPPLY 商品管理</div>
-        <div class="sys-brief">電商賣家採購管理工具，快速比價與出貨追蹤。</div>
-      </a>
-      <a href="https://wavecorp1.com/ecbooking/" class="sys-card" style="text-decoration:none;" target="_blank" rel="noopener">
-        <span class="sys-badge badge-live">LIVE</span>
-        <div class="sys-icon">📅</div>
-        <div class="sys-name">EC Booking 店面預約系統</div>
-        <div class="sys-brief">NT$200/月起，立即開通專屬預約系統。</div>
-      </a>
-      <a href="https://wavecorp1.com/grossmargin/" target="_blank" class="sys-card" style="text-decoration:none;">
-        <span class="sys-badge badge-live">LIVE</span>
-        <div class="sys-icon">📊</div>
-        <div class="sys-name">毛利率計算器</div>
-        <div class="sys-brief">輸入售價與成本，立即算出毛利率、毛利金額，並反推建議售價。</div>
-      </a>
-      <a href="https://wavecorp1.com/invoice/" target="_blank" class="sys-card" style="text-decoration:none;">
-        <span class="sys-badge badge-live">LIVE</span>
-        <div class="sys-icon">🧾</div>
-        <div class="sys-name">三聯式發票計算機</div>
-        <div class="sys-brief">快速計算含稅金額，適用三聯式統一發票。</div>
-      </a>
-      <!-- 2026-09-04 CP Booking 已正式上線：Hero 增加可直接開啟的 LIVE 卡片。 -->
-      <a href="https://wavecorp1.com/cpbooking/" class="sys-card" style="text-decoration:none;" target="_blank" rel="noopener">
-        <span class="sys-badge badge-live">LIVE</span>
-        <div class="sys-icon">📆</div>
-        <div class="sys-name">CP Booking 預約系統</div>
-        <div class="sys-brief">按摩、美髮、美容、健身的線上預約系統。</div>
-      </a>
-      <a href="#systems" class="sys-card" style="text-decoration:none;">
-        <span class="sys-badge badge-soon">即將上線</span>
-        <div class="sys-icon">🏪</div>
-        <div class="sys-name">分店管理系統</div>
-        <div class="sys-brief">多點庫存與人員統一管控，一目了然。</div>
-      </a>
-      <a href="#systems" class="sys-card" style="text-decoration:none;">
-        <span class="sys-badge badge-soon">即將上線</span>
-        <div class="sys-icon">🏠</div>
-        <div class="sys-name">租房管理系統</div>
-        <div class="sys-brief">房東租務自動化，合約到期提醒不漏接。</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- SYSTEMS -->
-<section class="section-systems" id="systems">
-  <div class="sys-header">
-    <div class="about-label">/ 企業管理系統</div>
-    <h2>為中小企業打造的<br><em>數位管理工具</em></h2>
-    <p>從預約、採購到企業服務，讓每天的營運資訊更清楚、更容易管理。</p>
-    <div class="gold-divider"></div>
-  </div>
-  <div class="systems-grid">
-    <!-- 整張卡片改<a>標籤，SEO連結效果更強  -->
-    <!-- Systems grid CPshirt卡加nofollow符合公司外連規則  -->
-    <a class="system-card" href="https://www.cpshirt.net/" target="_blank" rel="noopener nofollow" style="text-decoration:none;display:block;color:inherit;">
-      <span class="sys-status status-live">LIVE</span>
-      <div class="sys-num">01</div>
-      <span class="sys-big-icon">🛍️</span>
-      <h3 class="sys-card-name">CPshirt 職業服飾</h3>
-      <div class="sys-card-desc">桃園龜山實體門市，台灣最齊全的職業服飾選品，保全、房仲、餐飲制服一站購足。</div>
-      <div class="sys-features">
-        <div class="sys-feat">白色禮服襯衫 35–43號</div>
-        <div class="sys-feat">西裝外套 / 西裝褲</div>
-        <div class="sys-feat">10件以上企業詢價</div>
-        <div class="sys-feat" style="color:var(--gold);">前往 CPshirt 職業服飾專賣店 →</div>
-      </div>
-    </a>
-    <!--  EC SUPPLY整張卡片改<a>標籤，SEO連結效果更強 -->
-    <a class="system-card" href="https://wavecorp1.com/ecsupply/" style="text-decoration:none;display:block;color:inherit;">
-      <span class="sys-status status-live">LIVE</span>
-      <div class="sys-num">02</div>
-      <span class="sys-big-icon">📦</span>
-      <h3 class="sys-card-name">EC SUPPLY 商品管理工具</h3>
-      <div class="sys-card-desc">電商賣家採購管理平台，快速建立商品清單、比價採購、追蹤出貨進度，提升備貨效率。</div>
-      <div class="sys-features">
-        <div class="sys-feat">商品採購清單管理</div>
-        <div class="sys-feat">多供應商比價追蹤</div>
-        <div class="sys-feat">出貨進度即時掌控</div>
-        <div class="sys-feat" style="color:var(--gold);">使用 EC SUPPLY 賣家商品管理工具 →</div>
-      </div>
-    </a>
-    <!-- 三聯式發票計算機整張卡片改<a>標籤，SEO連結效果更強  -->
-    <a class="system-card" href="https://wavecorp1.com/invoice/" style="text-decoration:none;display:block;color:inherit;">
-      <span class="sys-status status-live">LIVE</span>
-      <div class="sys-num">03</div>
-      <span class="sys-big-icon">🧾</span>
-      <h3 class="sys-card-name">三聯式統一發票計算機</h3>
-      <div class="sys-card-desc">快速計算含稅、未稅金額，適用三聯式統一發票開立，適合企業採購與報帳使用。</div>
-      <div class="sys-features">
-        <div class="sys-feat">含稅 / 未稅快速換算</div>
-        <div class="sys-feat">三聯式發票格式適用</div>
-        <div class="sys-feat">手機平板均可操作</div>
-        <div class="sys-feat" style="color:var(--gold);">使用三聯式統一發票計算機 →</div>
-      </div>
-    </a>
-    <!--  毛利率計算器卡片上線  -->
-    <a class="system-card" href="https://wavecorp1.com/invoice/gross_margin.html" style="text-decoration:none;display:block;color:inherit;">
-      <span class="sys-status status-live">LIVE</span>
-      <div class="sys-num">04</div>
-      <span class="sys-big-icon">📊</span>
-      <h3 class="sys-card-name">毛利率計算器</h3>
-      <div class="sys-card-desc">免費線上毛利率計算工具，輸入售價與成本即時算出毛利率、毛利金額與成本佔比，附反推售價計算器。</div>
-      <div class="sys-features">
-        <div class="sys-feat">毛利率即時計算</div>
-        <div class="sys-feat">反推售價（目標毛利率→建議售價）</div>
-        <div class="sys-feat">健康度評估圖表</div>
-        <div class="sys-feat" style="color:var(--gold);">使用免費毛利率計算器 →</div>
-      </div>
-    </a>
-    <!-- OAuth 品牌驗證：名稱、Calendar 授權用途與政策入口。 -->
-    <article class="system-card">
-      <a class="system-card-link" href="https://wavecorp1.com/ecbooking/" target="_blank" rel="noopener" aria-label="開啟 EC Booking 店面預約系統">
-      <span class="sys-status status-live">LIVE</span>
-      <div class="sys-num">05</div>
-      <span class="sys-big-icon">📅</span>
-      <h3 class="sys-card-name">EC Booking 店面預約系統</h3>
-      <div class="sys-card-desc">協助店家建立線上預約頁、管理預約時段並發送通知，減少爽約並提升門市排班效率。</div>
-      <div class="sys-features">
-        <div class="sys-feat">店家主動授權後，同步自己的 Google Calendar 預約事件</div>
-        <div class="sys-feat">LINE 自動提醒通知</div>
-        <div class="sys-feat">預約衝突自動偵測</div>
-        <div class="sys-feat" style="color:var(--gold);">NT$200/月起 → 立即訂閱 EC Booking</div>
-      </div>
-      </a>
-      <div class="sys-policy-links" aria-label="EC Booking 政策連結">
-        <a href="https://wavecorp1.com/ecbooking/privacy.html" target="_blank" rel="noopener">隱私權政策</a>
-        <a href="https://wavecorp1.com/ecbooking/terms.html" target="_blank" rel="noopener">服務條款</a>
-      </div>
-    </article>
-    <!-- 2026/09/04 CP Booking 已正式上線：系統服務增加正式入口。 -->
-    <a class="system-card cpbooking-featured" href="https://wavecorp1.com/cpbooking/" target="_blank" rel="noopener" style="text-decoration:none;display:block;color:inherit;">
-      <span class="sys-status status-live">LIVE</span>
-      <div class="sys-num">06</div>
-      <span class="sys-big-icon">📆</span>
-      <h3 class="sys-card-name">CP Booking 線上預約系統</h3>
-      <div class="sys-card-desc">給按摩 SPA、美髮、美甲、美容與健身教練使用，客人可自行選服務、人員與時段。</div>
-      <div class="sys-features">
-        <div class="sys-feat">24 小時線上預約</div>
-        <div class="sys-feat">服務人員與排班管理</div>
-        <div class="sys-feat">客戶與付款狀態整合</div>
-        <div class="sys-feat" style="color:var(--gold);">30 天免費試用，月費 NT$250 起 →</div>
-      </div>
-    </a>
-    <div class="system-card">
-      <span class="sys-status status-soon">即將上線</span>
-      <div class="sys-num">07</div>
-      <span class="sys-big-icon">📧</span>
-      <h3 class="sys-card-name">電子報系統</h3>
-      <div class="sys-card-desc">精準分眾發送，自動化行銷流程，搭配 GA4 數據追蹤，最大化每封信的轉換價值。</div>
-      <div class="sys-features">
-        <div class="sys-feat">會員分群自動發送</div>
-        <div class="sys-feat">GA4 開信率追蹤</div>
-        <div class="sys-feat">拖曳式版型編輯器</div>
-      </div>
-    </div>
-    <div class="system-card">
-      <span class="sys-status status-soon">即將上線</span>
-      <div class="sys-num">08</div>
-      <span class="sys-big-icon">🏪</span>
-      <h3 class="sys-card-name">分店管理系統</h3>
-      <div class="sys-card-desc">多據點庫存與人員同步管控，總部一個畫面掌握所有分店動態，告別 LINE 群組回報混亂。</div>
-      <div class="sys-features">
-        <div class="sys-feat">跨店庫存即時同步</div>
-        <div class="sys-feat">員工出勤與業績報表</div>
-        <div class="sys-feat">權限分級管理</div>
-      </div>
-    </div>
-    <div class="system-card">
-      <span class="sys-status status-soon">即將上線</span>
-      <div class="sys-num">09</div>
-      <span class="sys-big-icon">🏠</span>
-      <h3 class="sys-card-name">租房管理系統</h3>
-      <div class="sys-card-desc">房東的智慧助手，自動追蹤租約到期、租金到帳，電子合約簽署，讓租務管理輕鬆自在。</div>
-      <div class="sys-features">
-        <div class="sys-feat">租約到期自動提醒</div>
-        <div class="sys-feat">電子合約簽署</div>
-        <div class="sys-feat">多房源集中管理</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BLOG -->
-<!-- 品牌動態移至旗下品牌上方 2026/07/08 -->
-<section class="section-blog" id="blog">
-  <div class="blog-header">
-    <div class="about-label">/ 最新消息</div>
-    <h2>品牌動態・產業觀點</h2>
-    <div class="gold-divider"></div>
-  </div>
-  <div class="blog-grid" id="blogGrid">
-    <div class="blog-empty">
-      <span class="blog-empty-icon">📝</span>
-      目前尚無文章，敬請期待。
-    </div>
-  </div>
-  <div id="blogMoreWrap" style="text-align:center;margin-top:48px;display:none;">
-    <a href="/news/" class="blog-more-btn">更多文章 →</a>
-  </div>
-</section>
+<section class="ct" id="contact"><div class="w"><div><h2>有問題，直接加 LINE</h2><p>LINE 回覆最快。假日不接電話。</p><a class="btn" href="https://line.me/ti/p/~@528ekfzj">加 LINE 客服</a></div>
+<dl><div><dt>電話</dt><dd><a href="tel:0228760581">02-2876-0581</a><br><a href="tel:033280508">03-328-0508</a></dd></div><div><dt>時間</dt><dd>週一到週五 12:00～18:00</dd></div><div><dt>門市</dt><dd>333 桃園市龜山區華亞三路39巷30號1樓</dd></div></dl></div></section>
+<footer><div class="w"><span>崴富國際有限公司　統編 24554070</span><span>© 2026 Wave Ecommerce</span></div></footer>
+</div><!-- /.wv -->
 
 <!-- SINGLE POST PAGE -->
 <div id="post-page">
@@ -2169,56 +1156,12 @@ nav {
 </div><!-- end admin-overlay -->
 
 <!-- 回到最上方 -->
-<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到最上方">&#8679;</button>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到最上方">回頂端</button>
 
 <!-- Toast -->
 <div id="admin-toast"></div>
 
-<!-- CONTACT -->
-<section class="section-contact" id="contact">
-  <div class="contact-inner">
-    <div class="contact-left">
-      <div class="about-label">/ 聯絡我們</div>
-      <h2>有任何問題<br>直接找<em>我們</em></h2>
-      <p>客服以 LINE 為主，消費者請盡量透過 LINE 聯繫店長，回覆速度最快。電話服務僅限平日，假日不提供電話服務。</p>
-    </div>
-    <div class="contact-methods">
-      <a href="https://line.me/ti/p/~@528ekfzj" target="_blank" class="contact-item">
-        <div class="contact-icon line">💬</div>
-        <div class="contact-text">
-          <strong>LINE 客服（推薦）</strong>
-          
-        </div>
-      </a>
-      <div class="contact-item">
-        <div class="contact-icon tel">📞</div>
-        <div class="contact-text">
-          <strong>電話</strong>
-          <span>02-2876-0581 / 03-328-0508<br>週一至週五 12:00–18:00</span>
-        </div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-icon addr">📍</div>
-        <div class="contact-text">
-          <strong>實體門市地址</strong>
-          <span>333 桃園市龜山區華亞三路39巷30號1樓<br></span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-  <div>
-    <div class="footer-logo">WA<span>V</span>E ECOMMERCE</div>
-    <div class="footer-corp">崴富國際有限公司 統編：24554070</div>
-  </div>
-  <div class="footer-copy">
-    &copy; 2026 崴富國際有限公司<br>
-    333 桃園市龜山區華亞三路39巷30號1樓
-  </div>
-</footer>
 
 </div><!-- /#page-wrapper -->
 
@@ -2229,28 +1172,6 @@ nav {
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbx6W0RYUzWBfYh3zBLMRi0KAKwfzzl5zC4LSYOnYTf2jXt-swVI7IVDygW9TJkSiYuddw/exec';
 const SUPABASE_URL  = 'https://ljbtnysponckfonzcdpa.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqYnRueXNwb25ja2ZvbnpjZHBhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkyODMyNTksImV4cCI6MjA5NDg1OTI1OX0.Y9MaYpWeb664DTbxNeMFB2uVRn8Kinuf-soh0plJ9V8';
-
-/* ── Scrolled nav ── */
-const nav = document.getElementById('mainNav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 20);
-});
-
-/* ── Scroll reveal ── */
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.opacity = '1';
-      e.target.style.transform = 'translateY(0)';
-    }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.system-card, .about-card-main').forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(24px)';
-  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-  revealObserver.observe(el);
-});
 
 /* ══════════════════════════════════════════════════
    BLOG — 首頁渲染（從 Supabase 讀已發布文章）
@@ -2273,33 +1194,38 @@ async function loadBlogPosts() {
     const moreWrap = document.getElementById('blogMoreWrap');
     if (moreWrap) moreWrap.style.display = hasMore ? 'block' : 'none';
   } catch(e) {
-    grid.innerHTML = `<div class="blog-empty"><span class="blog-empty-icon">📡</span>無法載入文章，請稍後再試。</div>`;
+    grid.innerHTML = `<p class="empty">文章暫時讀不到，請稍後再試。</p>`;
   }
 }
+
+// 文章卡上方的金色圈圈圖案，依序輪流用
+const POST_RINGS = [
+  '<circle cx="200" cy="60" r="150"/><circle cx="330" cy="150" r="105"/><circle cx="120" cy="40" r="60"/>',
+  '<circle cx="90" cy="70" r="110"/><circle cx="260" cy="150" r="90"/><circle cx="390" cy="60" r="60"/>',
+  '<circle cx="330" cy="40" r="130"/><circle cx="170" cy="130" r="85"/><circle cx="60" cy="60" r="55"/>',
+  '<circle cx="60" cy="150" r="120"/><circle cx="230" cy="70" r="80"/><circle cx="360" cy="130" r="95"/>',
+  '<circle cx="300" cy="160" r="140"/><circle cx="130" cy="90" r="90"/><circle cx="30" cy="170" r="60"/>',
+  '<circle cx="90" cy="70" r="110"/><circle cx="260" cy="150" r="90"/><circle cx="390" cy="60" r="60"/>'
+];
 
 function renderBlogGrid(posts) {
   const grid = document.getElementById('blogGrid');
   if (!posts || !posts.length) {
-    grid.innerHTML = `<div class="blog-empty"><span class="blog-empty-icon">📝</span>目前尚無文章，敬請期待。</div>`;
+    grid.innerHTML = `<p class="empty">目前還沒有文章。</p>`;
     return;
   }
-  grid.innerHTML = posts.map(p => {
-    const MARKER = '<!--readmore-->';
-    const hasMore = (p.content || '').includes(MARKER);
-    const excerptHTML = hasMore
-      ? (p.content || '').split(MARKER)[0]
-      : stripTags((p.content || '').slice(0, 200)) + '…';
+  // 篇數除以 3 餘 2 時，第一篇放大佔兩格，最後一排才不會缺一格
+  const bigFirst = posts.length % 3 === 2;
+  grid.innerHTML = posts.map((p, i) => {
+    const excerpt = stripTags((p.content || '').split('<!--readmore-->')[0]).trim().slice(0, 160);
     return `
-    <a class="blog-card" href="/news/${encodeURIComponent(p.slug)}">
-      <div class="blog-card-img-placeholder">📰</div>
-      <div class="blog-card-body">
-        <div class="blog-card-meta">
-          <span>${esc(p.date||'')}</span>
-          ${p.category ? `<span class="blog-card-cat">${esc(p.category)}</span>` : ''}
-        </div>
-        <div class="blog-card-title">${esc(p.title||'（無標題）')}</div>
-        <div class="blog-card-excerpt">${excerptHTML}</div>
-        ${hasMore ? `<span class="blog-card-readmore">閱讀全文 →</span>` : ''}
+    <a class="post${bigFirst && i === 0 ? ' big' : ''}" href="/news/${encodeURIComponent(p.slug)}">
+      <svg viewBox="0 0 420 150" preserveAspectRatio="xMidYMid slice" fill="#ecd9ae" fill-opacity=".45" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true">${POST_RINGS[i % POST_RINGS.length]}</svg>
+      <div>
+        <small>${esc(p.date||'')}${p.category ? `<span>${esc(p.category)}</span>` : ''}</small>
+        <h3>${esc(p.title||'（無標題）')}</h3>
+        <p>${esc(excerpt)}</p>
+        <span class="txt">閱讀全文</span>
       </div>
     </a>`;
   }).join('');
